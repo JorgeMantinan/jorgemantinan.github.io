@@ -113,7 +113,10 @@ $badge-blue: #3b82f6;
     }
     &.project-personal {
         &:before {
-            background-image: url("../img/LogoMantiWhiteBackBlack.png");
+            /* El logo es blanco sobre fondo transparente: hace falta el negro
+               de la paleta detrás, o se vería el fondo blanco de .main-content */
+            background-color: $primary-color;
+            background-image: url("../img/MantiLogoWhite.png");
         }
     }
     &.project-empresas {
@@ -128,7 +131,7 @@ $badge-blue: #3b82f6;
     }
     &.project-gestor {
         &:before {
-            background-image: url("../img/project-mantigestor.png");
+            background-image: url("../img/gestor-6-dashboard.png");
         }
     }
     &.project-twitch {
@@ -138,7 +141,7 @@ $badge-blue: #3b82f6;
     }
     &.project-bot {
         &:before {
-            background-image: url("../img/CodigoProgramacion.jpg");
+            background-image: url("../img/bot-3-informe-oscuro.png");
         }
     }
     &.project-vecinos {
