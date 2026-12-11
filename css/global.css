@@ -296,11 +296,36 @@ ul.show {
   z-index: -1;
   transition: 0.8s;
 }
+.project {
+  /* Web Personal: el fondo rota solo entre las capturas de la carpeta
+     img/webpersonal; js/project-bg.js cambia la clase .bg-N cada pocos
+     segundos. El negro de la paleta evita que se vea el fondo blanco de
+     .main-content durante el fundido. */
+}
 .project.project-personal:before {
-  /* El logo es blanco sobre fondo transparente: hace falta el negro
-     de la paleta detrás, o se vería el fondo blanco de .main-content */
   background-color: #000000;
-  background-image: url("../img/MantiLogoWhite.png");
+  background-image: url("../img/webpersonal/webpersonal-header.png");
+  transition: filter 0.4s;
+}
+.project.project-personal.bg-1:before {
+  background-image: url("../img/webpersonal/webpersonal-proyectos.png");
+}
+.project.project-personal.bg-2:before {
+  background-image: url("../img/webpersonal/webpersonal-proyecto.png");
+}
+.project.project-personal.bg-3:before {
+  background-image: url("../img/webpersonal/webpersonal-cursos.png");
+}
+.project.project-personal.bg-4:before {
+  background-image: url("../img/webpersonal/webpersonal-contacto.png");
+}
+.project.project-personal {
+  /* Al cambiar de foto el fondo se atenúa a negro (0.4s) y vuelve a
+     encenderse con la imagen nueva, así que no se ve nunca el fondo
+     de la página mientras cambia */
+}
+.project.project-personal.wp-dim:before {
+  filter: brightness(0%);
 }
 .project.project-empresas:before {
   background-image: url("../img/EquipoEmpresarial.jpg");
@@ -659,8 +684,20 @@ ul.show {
   /* En móvil cada tarjeta enseña la web en versión móvil (captura 390x844)
      en lugar de un recorte de la captura de escritorio. "Proyectos para
      empresas" conserva su foto, que es ajena a la resolución. */
+  /* En móvil la rotación de Web Personal usa sólo las fotos de la
+     carpeta mobile (4), mapeadas a las mismas clases .bg-N */
   .project.project-personal:before {
-    background-image: url("../img/movil-personal.png");
+    background-image: url("../img/webpersonal/mobile/webpersonal-header.png");
+  }
+  .project.project-personal.bg-1:before {
+    background-image: url("../img/webpersonal/mobile/webpersonal-proyectos.png");
+  }
+  .project.project-personal.bg-2:before {
+    background-image: url("../img/webpersonal/mobile/webpersonal-cursos.png");
+  }
+  .project.project-personal.bg-3:before,
+  .project.project-personal.bg-4:before {
+    background-image: url("../img/webpersonal/mobile/webpersonal-contacto.png");
   }
   .project.project-renfe:before {
     background-image: url("../img/movil-renfe.png");
