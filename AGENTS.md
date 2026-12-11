@@ -53,6 +53,10 @@ un color, cámbialo en `global`, `header`, `main-content`, `footer`, `aboutme`,
   clases `.bg-0`…`.bg-4` (fotos de `img/webpersonal/`; en móvil, ≤1024 px, sólo las 4 de
   `img/webpersonal/mobile/`) y la clase `.wp-dim` atenúa el fondo a negro en el cambio.
   Las fotos se declaran en `sass/main-content.scss`, no en el JS.
+- Al abrir el slider de **Web Personal** giran las mismas fotos: `js/slider-project.js`
+  (`webPersonalImgs()`) rellena `project[0].img` al abrir el popup (5 fotos, o 4 en móvil) y
+  `empezarRotacionSlider()` avanza una cada 5 s hasta que se cierra (flechas manuales
+  reinician la cuenta). Aquí sí van las URLs en el JS.
 
 ## Arquitectura SCSS
 
