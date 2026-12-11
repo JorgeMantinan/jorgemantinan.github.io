@@ -1,5 +1,27 @@
+/* Fotos de Web Personal para el slider: las mismas que rota el fondo de la
+   tarjeta (sass/main-content.scss). En móvil sólo las de la carpeta
+   mobile. Se vuelve a calcular al abrir el popup por si cambió el tamaño
+   de la ventana. */
+var webPersonalImgs = function () {
+    if (window.matchMedia("(max-width: 1024px)").matches) {
+        return {
+            0: "./img/webpersonal/mobile/webpersonal-header.png",
+            1: "./img/webpersonal/mobile/webpersonal-proyectos.png",
+            2: "./img/webpersonal/mobile/webpersonal-cursos.png",
+            3: "./img/webpersonal/mobile/webpersonal-contacto.png"
+        };
+    }
+    return {
+        0: "./img/webpersonal/webpersonal-header.png",
+        1: "./img/webpersonal/webpersonal-proyectos.png",
+        2: "./img/webpersonal/webpersonal-proyecto.png",
+        3: "./img/webpersonal/webpersonal-cursos.png",
+        4: "./img/webpersonal/webpersonal-contacto.png"
+    };
+};
+
 let projectImgs = [
-    {0: "./img/portfolio-inicio.png",1: "./img/portfolio-cursos.png"},
+    webPersonalImgs(),
     {0: "./img/EquipoEmpresarial.jpg"},
     {0: "./img/renfe-1-inicio.png",1: "./img/renfe-2-caracteristicas.png",
         2: "./img/renfe-3-como-funciona.png",3: "./img/renfe-4-trenes.png",
@@ -297,11 +319,40 @@ let indexProject;
 let direction = "";
 var countImgs;
 
+/* Rotación automática de las fotos de Web Personal dentro del slider: se
+   para sola al cerrar el popup. Como en el fondo de la tarjeta, no gira si
+   el usuario ha pedido menos animaciones en el sistema. */
+var timerWebPersonal = null;
+
+var pararRotacionSlider = function () {
+    if (timerWebPersonal !== null) {
+        clearInterval(timerWebPersonal);
+        timerWebPersonal = null;
+    }
+};
+
+var empezarRotacionSlider = function () {
+    pararRotacionSlider();
+    if (indexProject !== 0 ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+    timerWebPersonal = setInterval(function () {
+        arrowChangeImg("right");
+    }, 5000);
+};
+
 /* Show project slider popup */
 $(".project").on("click", function () {
 
     $(".slidershow-project").addClass("active");
     indexProject = parseInt($(this).attr("data-project"), 10);
+
+    /* Web Personal: se repasa la lista de fotos por si la ventana cambió de
+       tamaño desde la última vez que se abrió */
+    if (indexProject === 0) {
+        project[0].img = webPersonalImgs();
+    }
 
     /* The project info is always open by default when entering */
     $(".project-info").removeClass("hide");
@@ -330,26 +381,33 @@ $(".project").on("click", function () {
         $("#link-project").hide();
     }
 
+    /* Web Personal: las fotos solas, mientras el popup esté abierto */
+    empezarRotacionSlider();
+
 });
 
 /* Hide project slider popup */
 $(".close-project").on("click", function () {
+    pararRotacionSlider();
     $(".slidershow-project").removeClass("active");
 });
 
 /* Click outside the popup (on the dimmed backdrop) also closes it */
 $(".slidershow-project").on("click", function (e) {
     if ($(e.target).closest(".slider-project, .slider-actions").length === 0) {
+        pararRotacionSlider();
         $(".slidershow-project").removeClass("active");
     }
 });
 
-/* Arrows change photo project */
+/* Arrows change photo project (a manual change restarts the countdown) */
 $(".arrow-right").on("click", function () {
     arrowChangeImg("right");
+    empezarRotacionSlider();
 });
 $(".arrow-left").on("click", function () {
     arrowChangeImg("left");
+    empezarRotacionSlider();
 });
 
 
