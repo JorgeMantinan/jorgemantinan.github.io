@@ -49,6 +49,10 @@ un color, cámbialo en `global`, `header`, `main-content`, `footer`, `aboutme`,
   `.btn_menu` (guion bajo). IDs reservados a hooks de JS (`#img-slider`, `#aboutme`…).
 - Patrón de popup (Sobre mí, slider, popup de cursos): overlay + `.active` toggling con
   jQuery en `js/*.js`; cierre con botón `.close`/`.close-project` estilo `.but-info`.
+- El fondo de la tarjeta **Web Personal** rota solo cada 5 s: `js/project-bg.js` alterna las
+  clases `.bg-0`…`.bg-4` (fotos de `img/webpersonal/`; en móvil, ≤1024 px, sólo las 4 de
+  `img/webpersonal/mobile/`) y la clase `.wp-dim` atenúa el fondo a negro en el cambio.
+  Las fotos se declaran en `sass/main-content.scss`, no en el JS.
 
 ## Arquitectura SCSS
 
