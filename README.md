@@ -1,5 +1,9 @@
 # Portafolio
 
+> 🇬🇧 [English](README.en.md) · 🇪🇸 Español
+
+> ⚠️ **Espejo automático de solo lectura**: este repo se sincroniza cada 30 minutos desde [JorgeMantinan/portafolio](https://github.com/JorgeMantinan/portafolio), donde vive el código. No hagas PR aquí.
+
 Portafolio web personal de **Jorge Mantiñán**, publicado en GitHub Pages en
 <https://jorgemantinan.github.io/portafolio/>. Una sola página estática
 (HTML + CSS GRID + Sass + jQuery) que funciona como mi web de presentación —
@@ -82,3 +86,15 @@ documentado en su commit. La memoria del proyecto para los agentes está en
 - Css Tricks => https://css-tricks.com/snippets/css/complete-guide-grid/
 - Download Boostrap 5.0 => https://www.youtube.com/watch?v=rIEoF6B_GNY (part 3 for modify boostrap variables
 - Responsive Menu => https://www.youtube.com/watch?v=vFgtwsZVybY&t=1627s
+
+## Preguntas frecuentes (FAQ)
+
+**¿Por qué no puedo hacer un PR en este repo?**
+Porque es un **espejo automático de solo lectura**: se sincroniza cada 30
+minutos desde `JorgeMantinan/portafolio` y cualquier cambio hecho aquí se
+sobrescribiría. Abre el PR en el repo `portafolio`.
+
+**¿Dónde está el código?**
+En [JorgeMantinan/portafolio](https://github.com/JorgeMantinan/portafolio),
+que es el repositorio canónico. Este repo (`jorgemantinan.github.io`) solo
+publica la web en la raíz de GitHub Pages.
