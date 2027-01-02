@@ -21,7 +21,7 @@ jobs:
       CSS_GRID_TOKEN: ${{ secrets.CSS_GRID_TOKEN }}
     steps:
       - name: Descargar este repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Aviso si falta el secreto CSS_GRID_TOKEN
         if: ${{ env.CSS_GRID_TOKEN == '' }}
@@ -29,7 +29,7 @@ jobs:
 
       - name: Descargar portafolio (master = produccion)
         if: ${{ env.CSS_GRID_TOKEN != '' }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: JorgeMantinan/portafolio
           ref: master
