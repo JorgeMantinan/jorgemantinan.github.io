@@ -27,11 +27,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Comprobar que la app responde
+      # Render/Vercel en plan gratuito se duermen y al despertar devuelven
+      # 429/502/503 durante unos segundos (medido: 25.4s hasta el 200 en
+      # manti-twitch-backend.onrender.com). Un curl unico daba 429 y tiraba
+      # el run antes de escanear nada, asi que se reintenta con espera.
+      - name: Comprobar que la app responde (reintenta ante cold start)
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 60 'https://jorgemantinan.github.io/')
-          echo "GET https://jorgemantinan.github.io/ => $code"
-          test "$code" -ge 200 -a "$code" -lt 400
+          set -uo pipefail
+          url='https://jorgemantinan.github.io/'
+          code=000
+          for i in $(seq 1 12); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 90 "$url" || echo 000)
+            echo "intento ${i}/12: GET ${url} => ${code}"
+            if [ "$code" -ge 200 ] && [ "$code" -lt 400 ]; then
+              echo "La app responde."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::La app no responde tras 12 intentos (ultimo codigo: ${code})."
+          exit 1
 
       - name: ZAP baseline scan
         uses: zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25 # v0.15.0
